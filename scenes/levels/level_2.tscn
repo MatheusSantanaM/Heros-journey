@@ -1,0 +1,197 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/level_2.gd" id="level_script"]
+[ext_resource type="Script" path="res://scripts/parallax_background.gd" id="sky_script"]
+[ext_resource type="Texture2D" path="res://backgrounds/hall_bg.png" id="bg_hall"]
+[ext_resource type="Texture2D" path="res://backgrounds/hall_columns.png" id="bg_cols"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/harpist_boss.tscn" id="boss"]
+[ext_resource type="TileSet" path="res://tilesets/world.tres" id="tileset"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/world/goal.tscn" id="goal"]
+[ext_resource type="PackedScene" path="res://scenes/world/checkpoint.tscn" id="checkpoint"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/jester.tscn" id="enemy"]
+[ext_resource type="PackedScene" path="res://scenes/items/pickup.tscn" id="pickup"]
+[ext_resource type="PackedScene" path="res://scenes/hazards/spikes.tscn" id="spikes"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(64, 3000)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_trigger"]
+size = Vector2(64, 700)
+
+[node name="Level2" type="Node2D"]
+script = ExtResource("level_script")
+arena_rect = Rect2i(2944, 52, 1152, 648)
+gate_column = 46
+gate_top_row = 3
+gate_bottom_row = 8
+camera_limits = Rect2i(0, 52, 4096, 648)
+completed_title = "Fase 2 concluída!"
+
+[node name="Sky" type="CanvasLayer" parent="."]
+layer = -10
+script = ExtResource("sky_script")
+
+[node name="Hall" type="Sprite2D" parent="Sky"]
+texture = ExtResource("bg_hall")
+centered = false
+
+[node name="Columns" type="Sprite2D" parent="Sky"]
+texture_repeat = 2
+texture = ExtResource("bg_cols")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1920, 648)
+metadata/factor = 0.35
+
+[node name="Decor" type="TileMapLayer" parent="."]
+z_index = -1
+tile_map_data = PackedByteArray("AAAEAAgAAAAFAAkAAAAIAAgAAAAEAAkAAAANAAgAAAADAAkAAAASAAgAAAAHAAkAAAAWAAgAAAAEAAkAAAAYAAgAAAAJAAkAAAAlAAgAAAAJAAkAAAAnAAgAAAAJAAkAAAAtAAgAAAAEAAkAAAA9AAgAAAAHAAkAAAA=")
+tile_set = ExtResource("tileset")
+
+[node name="Ground" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAAdAAYAAAADAAgAAAAeAAYAAAAEAAgAAAAfAAYAAAAFAAgAAAAOAAcAAAADAAgAAAAPAAcAAAAEAAgAAAAQAAcAAAAFAAgAAAAzAAcAAAADAAgAAAA0AAcAAAAEAAgAAAA1AAcAAAAFAAgAAAA6AAcAAAADAAgAAAA7AAcAAAAEAAgAAAA8AAcAAAAFAAgAAAAcAAgAAAAIAAQAAAAdAAgAAAAAAAUAAAAeAAgAAAAAAAUAAAAfAAgAAAAAAAUAAAAgAAgAAAAAAAUAAAAhAAgAAAAEAAQAAAAAAAkAAAAIAAQAAAABAAkAAAAAAAUAAAACAAkAAAAAAAUAAAADAAkAAAAAAAUAAAAEAAkAAAAAAAUAAAAFAAkAAAAAAAUAAAAGAAkAAAAAAAUAAAAHAAkAAAAAAAUAAAAIAAkAAAAAAAUAAAAJAAkAAAAEAAQAAAANAAkAAAAIAAQAAAAOAAkAAAAAAAUAAAAPAAkAAAAAAAUAAAAQAAkAAAAAAAUAAAARAAkAAAAAAAUAAAASAAkAAAAAAAUAAAATAAkAAAAAAAUAAAAUAAkAAAAAAAUAAAAVAAkAAAAAAAUAAAAWAAkAAAAAAAUAAAAXAAkAAAAAAAUAAAAYAAkAAAAEAAQAAAAcAAkAAAAGAAYAAAAdAAkAAAAKAAcAAAAeAAkAAAAKAAcAAAAfAAkAAAAKAAcAAAAgAAkAAAAKAAcAAAAhAAkAAAACAAcAAAAiAAkAAAAAAAUAAAAjAAkAAAAAAAUAAAAkAAkAAAAAAAUAAAAlAAkAAAAAAAUAAAAmAAkAAAAAAAUAAAAnAAkAAAAAAAUAAAAoAAkAAAAAAAUAAAApAAkAAAAAAAUAAAAqAAkAAAAAAAUAAAArAAkAAAAAAAUAAAAsAAkAAAAAAAUAAAAtAAkAAAAAAAUAAAAuAAkAAAAAAAUAAAAvAAkAAAAAAAUAAAAwAAkAAAAAAAUAAAAxAAkAAAAAAAUAAAAyAAkAAAAAAAUAAAAzAAkAAAAAAAUAAAA0AAkAAAAAAAUAAAA1AAkAAAAAAAUAAAA2AAkAAAAAAAUAAAA3AAkAAAAAAAUAAAA4AAkAAAAAAAUAAAA5AAkAAAAAAAUAAAA6AAkAAAAAAAUAAAA7AAkAAAAAAAUAAAA8AAkAAAAAAAUAAAA9AAkAAAAAAAUAAAA+AAkAAAAAAAUAAAA/AAkAAAAEAAQAAAAAAAoAAAAGAAYAAAABAAoAAAAKAAcAAAACAAoAAAAKAAcAAAADAAoAAAAKAAcAAAAEAAoAAAAKAAcAAAAFAAoAAAAKAAcAAAAGAAoAAAAKAAcAAAAHAAoAAAAKAAcAAAAIAAoAAAAKAAcAAAAJAAoAAAAIAAUAAAANAAoAAAAGAAYAAAAOAAoAAAAKAAcAAAAPAAoAAAAKAAcAAAAQAAoAAAAKAAcAAAARAAoAAAAKAAcAAAASAAoAAAAKAAcAAAATAAoAAAAKAAcAAAAUAAoAAAAKAAcAAAAVAAoAAAAKAAcAAAAWAAoAAAAKAAcAAAAXAAoAAAAKAAcAAAAYAAoAAAAIAAUAAAAcAAoAAAAGAAYAAAAdAAoAAAAKAAcAAAAeAAoAAAAKAAcAAAAfAAoAAAAKAAcAAAAgAAoAAAAKAAcAAAAhAAoAAAAKAAcAAAAiAAoAAAAKAAcAAAAjAAoAAAAKAAcAAAAkAAoAAAAKAAcAAAAlAAoAAAAKAAcAAAAmAAoAAAAKAAcAAAAnAAoAAAAKAAcAAAAoAAoAAAAKAAcAAAApAAoAAAAKAAcAAAAqAAoAAAAKAAcAAAArAAoAAAAKAAcAAAAsAAoAAAAKAAcAAAAtAAoAAAAKAAcAAAAuAAoAAAAKAAcAAAAvAAoAAAAKAAcAAAAwAAoAAAAKAAcAAAAxAAoAAAAKAAcAAAAyAAoAAAAKAAcAAAAzAAoAAAAKAAcAAAA0AAoAAAAKAAcAAAA1AAoAAAAKAAcAAAA2AAoAAAAKAAcAAAA3AAoAAAAKAAcAAAA4AAoAAAAKAAcAAAA5AAoAAAAKAAcAAAA6AAoAAAAKAAcAAAA7AAoAAAAKAAcAAAA8AAoAAAAKAAcAAAA9AAoAAAAKAAcAAAA+AAoAAAAKAAcAAAA/AAoAAAAIAAUAAAAAAAsAAAAKAAUAAAABAAsAAAACAAYAAAACAAsAAAACAAYAAAADAAsAAAACAAYAAAAEAAsAAAACAAYAAAAFAAsAAAACAAYAAAAGAAsAAAACAAYAAAAHAAsAAAACAAYAAAAIAAsAAAACAAYAAAAJAAsAAAADAAUAAAANAAsAAAAKAAUAAAAOAAsAAAACAAYAAAAPAAsAAAACAAYAAAAQAAsAAAACAAYAAAARAAsAAAACAAYAAAASAAsAAAACAAYAAAATAAsAAAACAAYAAAAUAAsAAAACAAYAAAAVAAsAAAACAAYAAAAWAAsAAAACAAYAAAAXAAsAAAACAAYAAAAYAAsAAAADAAUAAAAcAAsAAAAKAAUAAAAdAAsAAAACAAYAAAAeAAsAAAACAAYAAAAfAAsAAAACAAYAAAAgAAsAAAACAAYAAAAhAAsAAAACAAYAAAAiAAsAAAACAAYAAAAjAAsAAAACAAYAAAAkAAsAAAACAAYAAAAlAAsAAAACAAYAAAAmAAsAAAACAAYAAAAnAAsAAAACAAYAAAAoAAsAAAACAAYAAAApAAsAAAACAAYAAAAqAAsAAAACAAYAAAArAAsAAAACAAYAAAAsAAsAAAACAAYAAAAtAAsAAAACAAYAAAAuAAsAAAACAAYAAAAvAAsAAAACAAYAAAAwAAsAAAACAAYAAAAxAAsAAAACAAYAAAAyAAsAAAACAAYAAAAzAAsAAAACAAYAAAA0AAsAAAACAAYAAAA1AAsAAAACAAYAAAA2AAsAAAACAAYAAAA3AAsAAAACAAYAAAA4AAsAAAACAAYAAAA5AAsAAAACAAYAAAA6AAsAAAACAAYAAAA7AAsAAAACAAYAAAA8AAsAAAACAAYAAAA9AAsAAAACAAYAAAA+AAsAAAACAAYAAAA/AAsAAAADAAUAAAA=")
+tile_set = ExtResource("tileset")
+
+[node name="Gate" type="TileMapLayer" parent="."]
+tile_set = ExtResource("tileset")
+
+[node name="Bounds" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="LeftWall" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(-32, 400)
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="RightWall" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(4128, 400)
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Hazards" type="Node2D" parent="."]
+
+[node name="Pickups" type="Node2D" parent="."]
+
+[node name="Checkpoints" type="Node2D" parent="."]
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Jester01" parent="Enemies" instance=ExtResource("enemy")]
+position = Vector2(1056, 575)
+patrol_range = 120.0
+
+[node name="Jester02" parent="Enemies" instance=ExtResource("enemy")]
+position = Vector2(1376, 575)
+patrol_range = 120.0
+
+[node name="Jester03" parent="Enemies" instance=ExtResource("enemy")]
+position = Vector2(1952, 511)
+patrol_range = 70.0
+
+[node name="Jester04" parent="Enemies" instance=ExtResource("enemy")]
+position = Vector2(2592, 575)
+patrol_range = 140.0
+
+[node name="Spikes01" parent="Hazards" instance=ExtResource("spikes")]
+position = Vector2(1248, 544)
+
+[node name="Spikes02" parent="Hazards" instance=ExtResource("spikes")]
+position = Vector2(1312, 544)
+
+[node name="Spikes03" parent="Hazards" instance=ExtResource("spikes")]
+position = Vector2(2336, 544)
+
+[node name="Coin01" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(224, 544)
+
+[node name="Coin02" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(288, 544)
+
+[node name="Coin03" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(352, 544)
+
+[node name="Coin04" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(928, 416)
+
+[node name="Coin05" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(992, 416)
+
+[node name="Coin06" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(1056, 416)
+
+[node name="Coin07" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(672, 480)
+
+[node name="Coin08" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(736, 416)
+
+[node name="Coin09" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(800, 480)
+
+[node name="Coin10" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(1632, 480)
+
+[node name="Coin11" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(1696, 416)
+
+[node name="Coin12" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(1760, 480)
+
+[node name="Coin13" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(1888, 352)
+
+[node name="Coin14" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(1952, 352)
+
+[node name="Coin15" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(2016, 352)
+
+[node name="Coin16" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(3296, 416)
+
+[node name="Coin17" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(3360, 416)
+
+[node name="Coin18" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(3424, 416)
+
+[node name="Coin19" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(3744, 416)
+
+[node name="Coin20" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(3808, 416)
+
+[node name="Coin21" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(3872, 416)
+
+[node name="Heart01" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(1568, 544)
+kind = 1
+
+[node name="Heart02" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(2784, 544)
+kind = 1
+
+[node name="Checkpoint1" parent="Checkpoints" instance=ExtResource("checkpoint")]
+position = Vector2(2464, 544)
+
+[node name="BossTrigger" type="Area2D" parent="."]
+position = Vector2(3104, 300)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BossTrigger"]
+shape = SubResource("RectangleShape2D_trigger")
+
+[node name="Boss" parent="." instance=ExtResource("boss")]
+position = Vector2(3936, 575)
+
+[node name="Goal" parent="." instance=ExtResource("goal")]
+position = Vector2(4064, 544)
+starts_active = false
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector2(160, 575)
+
+[node name="HUD" parent="." instance=ExtResource("hud")]

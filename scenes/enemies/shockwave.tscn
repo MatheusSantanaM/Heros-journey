@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/shockwave.gd" id="1_wave"]
+[ext_resource type="SpriteFrames" path="res://sprites/fx/shockwave_frames.tres" id="2_frames"]
+[ext_resource type="AudioStream" path="res://audio/shockwave.wav" id="3_sfx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wave"]
+size = Vector2(70, 38)
+
+[node name="Shockwave" type="Area2D"]
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+script = ExtResource("1_wave")
+damage = 1
+knockback_force = 380.0
+knockback_upward = 340.0
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("2_frames")
+offset = Vector2(0, -28)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -20)
+shape = SubResource("RectangleShape2D_wave")
+
+[node name="Sfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_sfx")
+volume_db = -8.0
+autoplay = true

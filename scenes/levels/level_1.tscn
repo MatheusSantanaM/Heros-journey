@@ -1,0 +1,247 @@
+[gd_scene format=3 uid="uid://cpc2putujrpyf"]
+
+[ext_resource type="Script" path="res://scripts/level.gd" id="level_script"]
+[ext_resource type="Script" path="res://scripts/parallax_background.gd" id="sky_script"]
+[ext_resource type="Texture2D" path="res://backgrounds/sky_dusk.png" id="bg_sky"]
+[ext_resource type="Texture2D" path="res://backgrounds/far_ruins.png" id="bg_far"]
+[ext_resource type="Texture2D" path="res://backgrounds/near_trees.png" id="bg_near"]
+[ext_resource type="TileSet" path="res://tilesets/world.tres" id="tileset"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/world/goal.tscn" id="goal"]
+[ext_resource type="PackedScene" path="res://scenes/world/checkpoint.tscn" id="checkpoint"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/jester.tscn" id="enemy"]
+[ext_resource type="PackedScene" path="res://scenes/items/pickup.tscn" id="pickup"]
+[ext_resource type="PackedScene" path="res://scenes/hazards/spikes.tscn" id="spikes"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(64, 3000)
+
+[node name="Level1" type="Node2D"]
+script = ExtResource("level_script")
+camera_limits = Rect2i(0, 52, 7168, 648)
+next_scene = "res://scenes/levels/level_2.tscn"
+completed_title = "Fase 1 concluída!"
+
+[node name="Sky" type="CanvasLayer" parent="."]
+layer = -10
+script = ExtResource("sky_script")
+
+[node name="Backdrop" type="Sprite2D" parent="Sky"]
+texture = ExtResource("bg_sky")
+centered = false
+
+[node name="FarRuins" type="Sprite2D" parent="Sky"]
+texture_repeat = 2
+position = Vector2(0, 280)
+texture = ExtResource("bg_far")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 2048, 300)
+metadata/factor = 0.1
+
+[node name="NearTrees" type="Sprite2D" parent="Sky"]
+texture_repeat = 2
+position = Vector2(0, 340)
+texture = ExtResource("bg_near")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 2048, 260)
+metadata/factor = 0.28
+
+[node name="Decor" type="TileMapLayer" parent="."]
+z_index = -1
+tile_map_data = PackedByteArray("AABdAAUAAAADAAkAAABrAAUAAAAEAAkAAABvAAUAAAAEAAkAAAAqAAYAAAADAAkAAAAkAAcAAAAAAAkAAABZAAcAAAACAAkAAAABAAgAAAAHAAkAAAAEAAgAAAAFAAkAAAAFAAgAAAADAAkAAAAHAAgAAAADAAkAAAAJAAgAAAADAAkAAAALAAgAAAAAAAkAAAAPAAgAAAAAAAkAAAAQAAgAAAAGAAkAAAAVAAgAAAADAAkAAAAXAAgAAAAAAAkAAAAcAAgAAAADAAkAAAAhAAgAAAAAAAkAAAAxAAgAAAAAAAkAAAA+AAgAAAAEAAkAAABAAAgAAAAEAAkAAABFAAgAAAAAAAkAAABKAAgAAAADAAkAAABSAAgAAAADAAkAAAA=")
+tile_set = ExtResource("tileset")
+
+[node name="Ground" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AABdAAYAAAAIAAAAAABeAAYAAAAAAAEAAABfAAYAAAAAAAEAAABgAAYAAAAAAAEAAABhAAYAAAAAAAEAAABiAAYAAAAAAAEAAABjAAYAAAAAAAEAAABkAAYAAAAAAAEAAABlAAYAAAAAAAEAAABmAAYAAAAAAAEAAABnAAYAAAAAAAEAAABoAAYAAAAAAAEAAABpAAYAAAAAAAEAAABqAAYAAAAAAAEAAABrAAYAAAAAAAEAAABsAAYAAAAAAAEAAABtAAYAAAAAAAEAAABuAAYAAAAAAAEAAABvAAYAAAAEAAAAAAAYAAcAAAAAAAgAAAAZAAcAAAABAAgAAAAaAAcAAAABAAgAAAAbAAcAAAACAAgAAAAnAAcAAAAIAAAAAAAoAAcAAAAAAAEAAAApAAcAAAAAAAEAAAAqAAcAAAAEAAAAAAA5AAcAAAAAAAgAAAA6AAcAAAACAAgAAABKAAcAAAAAAAgAAABLAAcAAAABAAgAAABMAAcAAAABAAgAAABNAAcAAAACAAgAAABbAAcAAAAIAAAAAABcAAcAAAAAAAEAAABdAAcAAAAJAAMAAABeAAcAAAAKAAMAAABfAAcAAAAKAAMAAABgAAcAAAAKAAMAAABhAAcAAAAKAAMAAABiAAcAAAAKAAMAAABjAAcAAAAKAAMAAABkAAcAAAAKAAMAAABlAAcAAAAKAAMAAABmAAcAAAAKAAMAAABnAAcAAAAKAAMAAABoAAcAAAAKAAMAAABpAAcAAAAKAAMAAABqAAcAAAAKAAMAAABrAAcAAAAKAAMAAABsAAcAAAAKAAMAAABtAAcAAAAKAAMAAABuAAcAAAAKAAMAAABvAAcAAAAIAAEAAAAjAAgAAAAIAAAAAAAkAAgAAAAAAAEAAAAlAAgAAAAAAAEAAAAmAAgAAAAAAAEAAAAnAAgAAAAJAAMAAAAoAAgAAAAKAAMAAAApAAgAAAAKAAMAAAAqAAgAAAAIAAEAAABZAAgAAAAIAAAAAABaAAgAAAAAAAEAAABbAAgAAAAJAAMAAABcAAgAAAAKAAMAAABdAAgAAAAKAAMAAABeAAgAAAAKAAMAAABfAAgAAAAKAAMAAABgAAgAAAAKAAMAAABhAAgAAAAKAAMAAABiAAgAAAAKAAMAAABjAAgAAAAKAAMAAABkAAgAAAAKAAMAAABlAAgAAAAKAAMAAABmAAgAAAAKAAMAAABnAAgAAAAKAAMAAABoAAgAAAAKAAMAAABpAAgAAAAKAAMAAABqAAgAAAAKAAMAAABrAAgAAAAKAAMAAABsAAgAAAAKAAMAAABtAAgAAAAKAAMAAABuAAgAAAAKAAMAAABvAAgAAAAIAAEAAAAAAAkAAAAIAAAAAAABAAkAAAAAAAEAAAACAAkAAAAAAAEAAAADAAkAAAAAAAEAAAAEAAkAAAAAAAEAAAAFAAkAAAAAAAEAAAAGAAkAAAAAAAEAAAAHAAkAAAAAAAEAAAAIAAkAAAAAAAEAAAAJAAkAAAAAAAEAAAAKAAkAAAAAAAEAAAALAAkAAAAAAAEAAAAMAAkAAAAAAAEAAAANAAkAAAAAAAEAAAAOAAkAAAAAAAEAAAAPAAkAAAAAAAEAAAAQAAkAAAAAAAEAAAARAAkAAAAEAAAAAAAVAAkAAAAIAAAAAAAWAAkAAAAAAAEAAAAXAAkAAAAAAAEAAAAYAAkAAAAAAAEAAAAZAAkAAAAAAAEAAAAaAAkAAAAAAAEAAAAbAAkAAAAAAAEAAAAcAAkAAAAAAAEAAAAdAAkAAAAAAAEAAAAeAAkAAAAAAAEAAAAfAAkAAAAAAAEAAAAgAAkAAAAAAAEAAAAhAAkAAAAAAAEAAAAiAAkAAAAAAAEAAAAjAAkAAAAJAAMAAAAkAAkAAAAKAAMAAAAlAAkAAAAKAAMAAAAmAAkAAAAKAAMAAAAnAAkAAAAKAAMAAAAoAAkAAAAKAAMAAAApAAkAAAAKAAMAAAAqAAkAAAACAAMAAAArAAkAAAAAAAEAAAAsAAkAAAAAAAEAAAAtAAkAAAAAAAEAAAAuAAkAAAAAAAEAAAAvAAkAAAAAAAEAAAAwAAkAAAAAAAEAAAAxAAkAAAAAAAEAAAAyAAkAAAAAAAEAAAAzAAkAAAAAAAEAAAA0AAkAAAAAAAEAAAA1AAkAAAAAAAEAAAA2AAkAAAAEAAAAAAA+AAkAAAAIAAAAAAA/AAkAAAAAAAEAAABAAAkAAAAAAAEAAABBAAkAAAAAAAEAAABCAAkAAAAAAAEAAABDAAkAAAAAAAEAAABEAAkAAAAAAAEAAABFAAkAAAAAAAEAAABGAAkAAAAAAAEAAABHAAkAAAAAAAEAAABIAAkAAAAAAAEAAABJAAkAAAAAAAEAAABKAAkAAAAAAAEAAABLAAkAAAAAAAEAAABMAAkAAAAAAAEAAABNAAkAAAAAAAEAAABOAAkAAAAAAAEAAABPAAkAAAAAAAEAAABQAAkAAAAAAAEAAABRAAkAAAAAAAEAAABSAAkAAAAAAAEAAABTAAkAAAAAAAEAAABUAAkAAAAAAAEAAABVAAkAAAAEAAAAAABZAAkAAAAGAAIAAABaAAkAAAAKAAMAAABbAAkAAAAKAAMAAABcAAkAAAAKAAMAAABdAAkAAAAKAAMAAABeAAkAAAAKAAMAAABfAAkAAAAKAAMAAABgAAkAAAAKAAMAAABhAAkAAAAKAAMAAABiAAkAAAAKAAMAAABjAAkAAAAKAAMAAABkAAkAAAAKAAMAAABlAAkAAAAKAAMAAABmAAkAAAAKAAMAAABnAAkAAAAKAAMAAABoAAkAAAAKAAMAAABpAAkAAAAKAAMAAABqAAkAAAAKAAMAAABrAAkAAAAKAAMAAABsAAkAAAAKAAMAAABtAAkAAAAKAAMAAABuAAkAAAAKAAMAAABvAAkAAAAIAAEAAAAAAAoAAAAGAAIAAAABAAoAAAAKAAMAAAACAAoAAAAKAAMAAAADAAoAAAAKAAMAAAAEAAoAAAAKAAMAAAAFAAoAAAAKAAMAAAAGAAoAAAAKAAMAAAAHAAoAAAAKAAMAAAAIAAoAAAAKAAMAAAAJAAoAAAAKAAMAAAAKAAoAAAAKAAMAAAALAAoAAAAKAAMAAAAMAAoAAAAKAAMAAAANAAoAAAAKAAMAAAAOAAoAAAAKAAMAAAAPAAoAAAAKAAMAAAAQAAoAAAAKAAMAAAARAAoAAAAIAAEAAAAVAAoAAAAGAAIAAAAWAAoAAAAKAAMAAAAXAAoAAAAKAAMAAAAYAAoAAAAKAAMAAAAZAAoAAAAKAAMAAAAaAAoAAAAKAAMAAAAbAAoAAAAKAAMAAAAcAAoAAAAKAAMAAAAdAAoAAAAKAAMAAAAeAAoAAAAKAAMAAAAfAAoAAAAKAAMAAAAgAAoAAAAKAAMAAAAhAAoAAAAKAAMAAAAiAAoAAAAKAAMAAAAjAAoAAAAKAAMAAAAkAAoAAAAKAAMAAAAlAAoAAAAKAAMAAAAmAAoAAAAKAAMAAAAnAAoAAAAKAAMAAAAoAAoAAAAKAAMAAAApAAoAAAAKAAMAAAAqAAoAAAAKAAMAAAArAAoAAAAKAAMAAAAsAAoAAAAKAAMAAAAtAAoAAAAKAAMAAAAuAAoAAAAKAAMAAAAvAAoAAAAKAAMAAAAwAAoAAAAKAAMAAAAxAAoAAAAKAAMAAAAyAAoAAAAKAAMAAAAzAAoAAAAKAAMAAAA0AAoAAAAKAAMAAAA1AAoAAAAKAAMAAAA2AAoAAAAIAAEAAAA+AAoAAAAGAAIAAAA/AAoAAAAKAAMAAABAAAoAAAAKAAMAAABBAAoAAAAKAAMAAABCAAoAAAAKAAMAAABDAAoAAAAKAAMAAABEAAoAAAAKAAMAAABFAAoAAAAKAAMAAABGAAoAAAAKAAMAAABHAAoAAAAKAAMAAABIAAoAAAAKAAMAAABJAAoAAAAKAAMAAABKAAoAAAAKAAMAAABLAAoAAAAKAAMAAABMAAoAAAAKAAMAAABNAAoAAAAKAAMAAABOAAoAAAAKAAMAAABPAAoAAAAKAAMAAABQAAoAAAAKAAMAAABRAAoAAAAKAAMAAABSAAoAAAAKAAMAAABTAAoAAAAKAAMAAABUAAoAAAAKAAMAAABVAAoAAAAIAAEAAABZAAoAAAAGAAIAAABaAAoAAAAKAAMAAABbAAoAAAAKAAMAAABcAAoAAAAKAAMAAABdAAoAAAAKAAMAAABeAAoAAAAKAAMAAABfAAoAAAAKAAMAAABgAAoAAAAKAAMAAABhAAoAAAAKAAMAAABiAAoAAAAKAAMAAABjAAoAAAAKAAMAAABkAAoAAAAKAAMAAABlAAoAAAAKAAMAAABmAAoAAAAKAAMAAABnAAoAAAAKAAMAAABoAAoAAAAKAAMAAABpAAoAAAAKAAMAAABqAAoAAAAKAAMAAABrAAoAAAAKAAMAAABsAAoAAAAKAAMAAABtAAoAAAAKAAMAAABuAAoAAAAKAAMAAABvAAoAAAAIAAEAAAAAAAsAAAAKAAEAAAABAAsAAAACAAIAAAACAAsAAAACAAIAAAADAAsAAAACAAIAAAAEAAsAAAACAAIAAAAFAAsAAAACAAIAAAAGAAsAAAACAAIAAAAHAAsAAAACAAIAAAAIAAsAAAACAAIAAAAJAAsAAAACAAIAAAAKAAsAAAACAAIAAAALAAsAAAACAAIAAAAMAAsAAAACAAIAAAANAAsAAAACAAIAAAAOAAsAAAACAAIAAAAPAAsAAAACAAIAAAAQAAsAAAACAAIAAAARAAsAAAADAAEAAAAVAAsAAAAKAAEAAAAWAAsAAAACAAIAAAAXAAsAAAACAAIAAAAYAAsAAAACAAIAAAAZAAsAAAACAAIAAAAaAAsAAAACAAIAAAAbAAsAAAACAAIAAAAcAAsAAAACAAIAAAAdAAsAAAACAAIAAAAeAAsAAAACAAIAAAAfAAsAAAACAAIAAAAgAAsAAAACAAIAAAAhAAsAAAACAAIAAAAiAAsAAAACAAIAAAAjAAsAAAACAAIAAAAkAAsAAAACAAIAAAAlAAsAAAACAAIAAAAmAAsAAAACAAIAAAAnAAsAAAACAAIAAAAoAAsAAAACAAIAAAApAAsAAAACAAIAAAAqAAsAAAACAAIAAAArAAsAAAACAAIAAAAsAAsAAAACAAIAAAAtAAsAAAACAAIAAAAuAAsAAAACAAIAAAAvAAsAAAACAAIAAAAwAAsAAAACAAIAAAAxAAsAAAACAAIAAAAyAAsAAAACAAIAAAAzAAsAAAACAAIAAAA0AAsAAAACAAIAAAA1AAsAAAACAAIAAAA2AAsAAAADAAEAAAA+AAsAAAAKAAEAAAA/AAsAAAACAAIAAABAAAsAAAACAAIAAABBAAsAAAACAAIAAABCAAsAAAACAAIAAABDAAsAAAACAAIAAABEAAsAAAACAAIAAABFAAsAAAACAAIAAABGAAsAAAACAAIAAABHAAsAAAACAAIAAABIAAsAAAACAAIAAABJAAsAAAACAAIAAABKAAsAAAACAAIAAABLAAsAAAACAAIAAABMAAsAAAACAAIAAABNAAsAAAACAAIAAABOAAsAAAACAAIAAABPAAsAAAACAAIAAABQAAsAAAACAAIAAABRAAsAAAACAAIAAABSAAsAAAACAAIAAABTAAsAAAACAAIAAABUAAsAAAACAAIAAABVAAsAAAADAAEAAABZAAsAAAAKAAEAAABaAAsAAAACAAIAAABbAAsAAAACAAIAAABcAAsAAAACAAIAAABdAAsAAAACAAIAAABeAAsAAAACAAIAAABfAAsAAAACAAIAAABgAAsAAAACAAIAAABhAAsAAAACAAIAAABiAAsAAAACAAIAAABjAAsAAAACAAIAAABkAAsAAAACAAIAAABlAAsAAAACAAIAAABmAAsAAAACAAIAAABnAAsAAAACAAIAAABoAAsAAAACAAIAAABpAAsAAAACAAIAAABqAAsAAAACAAIAAABrAAsAAAACAAIAAABsAAsAAAACAAIAAABtAAsAAAACAAIAAABuAAsAAAACAAIAAABvAAsAAAADAAEAAAA=")
+tile_set = ExtResource("tileset")
+
+[node name="Bounds" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="LeftWall" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(-32, 400)
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="RightWall" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(7200, 400)
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Hazards" type="Node2D" parent="."]
+
+[node name="Pickups" type="Node2D" parent="."]
+
+[node name="Checkpoints" type="Node2D" parent="."]
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Jester01" parent="Enemies" instance=ExtResource("enemy")]
+position = Vector2(864, 575)
+patrol_range = 130.0
+
+[node name="Jester02" parent="Enemies" instance=ExtResource("enemy")]
+position = Vector2(1760, 575)
+patrol_range = 150.0
+
+[node name="Jester03" parent="Enemies" instance=ExtResource("enemy")]
+position = Vector2(2080, 575)
+patrol_range = 100.0
+
+[node name="Jester04" parent="Enemies" instance=ExtResource("enemy")]
+position = Vector2(2592, 447)
+patrol_range = 70.0
+
+[node name="Jester05" parent="Enemies" instance=ExtResource("enemy")]
+position = Vector2(3232, 575)
+patrol_range = 150.0
+
+[node name="Jester06" parent="Enemies" instance=ExtResource("enemy")]
+position = Vector2(4384, 575)
+patrol_range = 150.0
+
+[node name="Jester07" parent="Enemies" instance=ExtResource("enemy")]
+position = Vector2(4832, 575)
+patrol_range = 120.0
+
+[node name="Jester08" parent="Enemies" instance=ExtResource("enemy")]
+position = Vector2(5344, 575)
+patrol_range = 100.0
+
+[node name="Jester09" parent="Enemies" instance=ExtResource("enemy")]
+position = Vector2(6368, 383)
+patrol_range = 150.0
+
+[node name="Jester10" parent="Enemies" instance=ExtResource("enemy")]
+position = Vector2(6688, 383)
+patrol_range = 150.0
+
+[node name="Spikes01" parent="Hazards" instance=ExtResource("spikes")]
+position = Vector2(2912, 544)
+
+[node name="Spikes02" parent="Hazards" instance=ExtResource("spikes")]
+position = Vector2(2976, 544)
+
+[node name="Spikes03" parent="Hazards" instance=ExtResource("spikes")]
+position = Vector2(4576, 544)
+
+[node name="Spikes04" parent="Hazards" instance=ExtResource("spikes")]
+position = Vector2(4640, 544)
+
+[node name="Spikes05" parent="Hazards" instance=ExtResource("spikes")]
+position = Vector2(5152, 544)
+
+[node name="Coin01" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(544, 544)
+
+[node name="Coin02" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(608, 544)
+
+[node name="Coin03" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(672, 544)
+
+[node name="Coin04" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(1568, 416)
+
+[node name="Coin05" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(1632, 416)
+
+[node name="Coin06" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(1696, 416)
+
+[node name="Coin07" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(1760, 416)
+
+[node name="Coin08" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(1184, 480)
+
+[node name="Coin09" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(1248, 416)
+
+[node name="Coin10" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(1312, 480)
+
+[node name="Coin11" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(2272, 416)
+
+[node name="Coin12" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(2336, 416)
+
+[node name="Coin13" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(2528, 352)
+
+[node name="Coin14" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(2592, 352)
+
+[node name="Coin15" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(2656, 352)
+
+[node name="Coin16" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(3680, 416)
+
+[node name="Coin17" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(3744, 416)
+
+[node name="Coin18" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(4768, 416)
+
+[node name="Coin19" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(4832, 416)
+
+[node name="Coin20" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(4960, 416)
+
+[node name="Coin21" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(5728, 416)
+
+[node name="Coin22" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(5792, 416)
+
+[node name="Coin23" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(5856, 352)
+
+[node name="Coin24" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(5920, 352)
+
+[node name="Coin25" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(5984, 288)
+
+[node name="Coin26" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(6048, 288)
+
+[node name="Coin27" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(6240, 352)
+
+[node name="Coin28" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(6432, 352)
+
+[node name="Coin29" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(6624, 352)
+
+[node name="Heart01" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(3360, 544)
+kind = 1
+
+[node name="Heart02" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(4896, 416)
+kind = 1
+
+[node name="Heart03" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(6496, 352)
+kind = 1
+
+[node name="Checkpoint1" parent="Checkpoints" instance=ExtResource("checkpoint")]
+position = Vector2(4064, 544)
+
+[node name="Checkpoint2" parent="Checkpoints" instance=ExtResource("checkpoint")]
+position = Vector2(6176, 352)
+
+[node name="Goal" parent="." instance=ExtResource("goal")]
+position = Vector2(7008, 352)
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector2(160, 575)
+
+[node name="HUD" parent="." instance=ExtResource("hud")]

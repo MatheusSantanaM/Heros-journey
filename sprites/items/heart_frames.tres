@@ -1,0 +1,25 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bbr160jpiuask"]
+
+[ext_resource type="Texture2D" uid="uid://c1uj742i2cjab" path="res://sprites/items/heart_sheet.png" id="1_tex"]
+
+[sub_resource type="AtlasTexture" id="AT_0_0"]
+atlas = ExtResource("1_tex")
+region = Rect2(0, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AT_1_0"]
+atlas = ExtResource("1_tex")
+region = Rect2(40, 0, 40, 40)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AT_0_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AT_1_0")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]

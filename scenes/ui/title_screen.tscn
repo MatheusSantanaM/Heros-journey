@@ -1,0 +1,239 @@
+[gd_scene format=4 uid="uid://duydw62i5mnyd"]
+
+[ext_resource type="Script" uid="uid://b6px6pnp4r1uq" path="res://scripts/title_screen.gd" id="1_title"]
+[ext_resource type="Script" uid="uid://c2abeew7xgyf1" path="res://scripts/parallax_background.gd" id="2_sky"]
+[ext_resource type="Texture2D" uid="uid://bjicu7eguwv2i" path="res://backgrounds/sky_dusk.png" id="3_sky"]
+[ext_resource type="Texture2D" uid="uid://blaghgf7hndtp" path="res://backgrounds/far_ruins.png" id="4_far"]
+[ext_resource type="Texture2D" uid="uid://0bifyqgmhtw8" path="res://backgrounds/near_trees.png" id="5_near"]
+[ext_resource type="TileSet" path="res://tilesets/world.tres" id="6_tileset"]
+[ext_resource type="SpriteFrames" uid="uid://681cdak36i18" path="res://sprites/protagonist_frames.tres" id="7_hero"]
+[ext_resource type="AudioStream" uid="uid://dev0gfbk1h5ln" path="res://audio/ui_confirm.wav" id="8_sfx"]
+
+[sub_resource type="StyleBoxFlat" id="Btn_focus"]
+bg_color = Color(0, 0, 0, 0)
+draw_center = false
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 0.9)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="Btn_hover"]
+content_margin_left = 20.0
+content_margin_top = 20.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+bg_color = Color(0.28, 0.15, 0.36, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.92, 0.55, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="Btn_normal"]
+content_margin_left = 20.0
+content_margin_top = 20.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+bg_color = Color(0.13, 0.08, 0.2, 0.92)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.93, 0.78, 0.34, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="Btn_pressed"]
+content_margin_left = 20.0
+content_margin_top = 20.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+bg_color = Color(0.45, 0.2, 0.3, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.92, 0.55, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="Panel_style"]
+content_margin_left = 30.0
+content_margin_top = 30.0
+content_margin_right = 30.0
+content_margin_bottom = 30.0
+bg_color = Color(0.08, 0.05, 0.12, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.93, 0.78, 0.34, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="Theme" id="Theme_menu"]
+Button/font_sizes/font_size = 30
+Button/styles/focus = SubResource("Btn_focus")
+Button/styles/hover = SubResource("Btn_hover")
+Button/styles/normal = SubResource("Btn_normal")
+Button/styles/pressed = SubResource("Btn_pressed")
+PanelContainer/styles/panel = SubResource("Panel_style")
+
+[node name="TitleScreen" type="Control" unique_id=465072608]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_menu")
+script = ExtResource("1_title")
+
+[node name="Sky" type="CanvasLayer" parent="." unique_id=1275871521]
+layer = -10
+script = ExtResource("2_sky")
+
+[node name="Backdrop" type="Sprite2D" parent="Sky" unique_id=1770012025]
+texture = ExtResource("3_sky")
+centered = false
+
+[node name="FarRuins" type="Sprite2D" parent="Sky" unique_id=398350818]
+texture_repeat = 2
+position = Vector2(0, 280)
+texture = ExtResource("4_far")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 2048, 300)
+metadata/drift = 8.0
+
+[node name="NearTrees" type="Sprite2D" parent="Sky" unique_id=1267258911]
+texture_repeat = 2
+position = Vector2(0, 340)
+texture = ExtResource("5_near")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 2048, 260)
+metadata/drift = 20.0
+
+[node name="Ground" type="TileMapLayer" parent="." unique_id=275725495]
+tile_map_data = PackedByteArray("AAD//wkAAAAIAAAAAAAAAAkAAAAAAAEAAAABAAkAAAAAAAEAAAACAAkAAAAAAAEAAAADAAkAAAAAAAEAAAAEAAkAAAAAAAEAAAAFAAkAAAAAAAEAAAAGAAkAAAAAAAEAAAAHAAkAAAAAAAEAAAAIAAkAAAAAAAEAAAAJAAkAAAAAAAEAAAAKAAkAAAAAAAEAAAALAAkAAAAAAAEAAAAMAAkAAAAAAAEAAAANAAkAAAAAAAEAAAAOAAkAAAAAAAEAAAAPAAkAAAAAAAEAAAAQAAkAAAAAAAEAAAARAAkAAAAAAAEAAAASAAkAAAAEAAAAAAD//woAAAAKAAEAAAAAAAoAAAACAAIAAAABAAoAAAACAAIAAAACAAoAAAACAAIAAAADAAoAAAACAAIAAAAEAAoAAAACAAIAAAAFAAoAAAACAAIAAAAGAAoAAAACAAIAAAAHAAoAAAACAAIAAAAIAAoAAAACAAIAAAAJAAoAAAACAAIAAAAKAAoAAAACAAIAAAALAAoAAAACAAIAAAAMAAoAAAACAAIAAAANAAoAAAACAAIAAAAOAAoAAAACAAIAAAAPAAoAAAACAAIAAAAQAAoAAAACAAIAAAARAAoAAAACAAIAAAASAAoAAAADAAEAAAA=")
+tile_set = ExtResource("6_tileset")
+
+[node name="Hero" type="AnimatedSprite2D" parent="." unique_id=84541053]
+position = Vector2(960, 431)
+scale = Vector2(1.25, 1.25)
+sprite_frames = ExtResource("7_hero")
+animation = &"idle"
+autoplay = "idle"
+flip_h = true
+
+[node name="Menu" type="VBoxContainer" parent="." unique_id=1338346955]
+layout_mode = 1
+offset_left = 80.0
+offset_top = 70.0
+offset_right = 780.0
+offset_bottom = 560.0
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Menu" unique_id=1002015384]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.05, 0.2, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 78
+text = "HERO'S JOURNEY"
+
+[node name="Spacer" type="Control" parent="Menu" unique_id=1504350918]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="PlayButton" type="Button" parent="Menu" unique_id=1194959727]
+custom_minimum_size = Vector2(320, 62)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Jogar"
+
+[node name="ControlsButton" type="Button" parent="Menu" unique_id=1747571632]
+custom_minimum_size = Vector2(320, 62)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Controles"
+
+[node name="QuitButton" type="Button" parent="Menu" unique_id=458307801]
+custom_minimum_size = Vector2(320, 62)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Sair"
+
+[node name="ControlsOverlay" type="ColorRect" parent="." unique_id=747761811]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Panel" type="PanelContainer" parent="ControlsOverlay" unique_id=11748801]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -230.0
+offset_right = 400.0
+offset_bottom = 230.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Box" type="VBoxContainer" parent="ControlsOverlay/Panel" unique_id=1508230580]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Heading" type="Label" parent="ControlsOverlay/Panel/Box" unique_id=972409639]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.4, 1)
+theme_override_font_sizes/font_size = 40
+text = "Controles"
+horizontal_alignment = 1
+
+[node name="Grid" type="GridContainer" parent="ControlsOverlay/Panel/Box" unique_id=469458026]
+layout_mode = 2
+theme_override_constants/h_separation = 48
+theme_override_constants/v_separation = 12
+columns = 3
+
+[node name="Tips" type="Label" parent="ControlsOverlay/Panel/Box" unique_id=2052307876]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Segure o botão de pular para saltar mais alto.
+Plataformas finas podem ser atravessadas por baixo.
+Checkpoints curam e guardam o seu progresso."
+
+[node name="BackButton" type="Button" parent="ControlsOverlay/Panel/Box" unique_id=145047049]
+custom_minimum_size = Vector2(240, 54)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Voltar"
+
+[node name="Sfx" type="AudioStreamPlayer" parent="." unique_id=315729399]
+stream = ExtResource("8_sfx")
+volume_db = -4.0

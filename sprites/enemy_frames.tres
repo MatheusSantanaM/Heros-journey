@@ -1,0 +1,130 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://sprites/enemy_sheet.png" id="1_sheet"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_walk0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 0, 272, 288)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_walk1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(272, 0, 272, 288)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_walk2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(544, 0, 272, 288)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_walk3"]
+atlas = ExtResource("1_sheet")
+region = Rect2(816, 0, 272, 288)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_atk0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 288, 272, 288)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_atk1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(272, 288, 272, 288)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_atk2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(544, 288, 272, 288)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hit"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 576, 272, 288)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fall"]
+atlas = ExtResource("1_sheet")
+region = Rect2(272, 576, 272, 288)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dead"]
+atlas = ExtResource("1_sheet")
+region = Rect2(544, 576, 272, 288)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vfx"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 864, 272, 288)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_corpse"]
+atlas = ExtResource("1_sheet")
+region = Rect2(272, 864, 272, 288)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_walk0")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_walk0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_walk1")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_walk2")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_walk3")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_atk0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_atk1")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_atk2")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hit")
+}],
+"loop": false,
+"name": &"hit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hit")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fall")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dead")
+},
+{
+"duration": 3.0,
+"texture": SubResource("AtlasTexture_corpse")
+},
+{
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_vfx")
+}],
+"loop": false,
+"name": &"death",
+"speed": 6.0
+}]

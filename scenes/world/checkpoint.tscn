@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/checkpoint.gd" id="1_cp"]
+[ext_resource type="SpriteFrames" path="res://sprites/items/checkpoint_frames.tres" id="2_frames"]
+[ext_resource type="AudioStream" path="res://audio/checkpoint.wav" id="3_sfx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cp"]
+size = Vector2(48, 96)
+
+[node name="Checkpoint" type="Area2D" groups=["checkpoints"]]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_cp")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("2_frames")
+animation = &"off"
+offset = Vector2(0, -16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_cp")
+
+[node name="Sfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_sfx")
+volume_db = -6.0

@@ -1,0 +1,79 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://qaqnp2kopfr" path="res://scripts/player.gd" id="1_player"]
+[ext_resource type="SpriteFrames" uid="uid://681cdak36i18" path="res://sprites/protagonist_frames.tres" id="2_frames"]
+[ext_resource type="PackedScene" uid="uid://q53u80q25ekw" path="res://scenes/combat/hitbox.tscn" id="3_hitbox"]
+[ext_resource type="PackedScene" uid="uid://b67dvjawi1dug" path="res://scenes/combat/hurtbox.tscn" id="4_hurtbox"]
+
+[ext_resource type="AudioStream" path="res://audio/jump.wav" id="s_jump"]
+[ext_resource type="AudioStream" path="res://audio/attack.wav" id="s_attack"]
+[ext_resource type="AudioStream" path="res://audio/hit.wav" id="s_hit"]
+[ext_resource type="AudioStream" path="res://audio/hurt.wav" id="s_hurt"]
+[ext_resource type="AudioStream" path="res://audio/death.wav" id="s_death"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(44, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hitbox"]
+size = Vector2(90, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurtbox"]
+size = Vector2(52, 104)
+
+[node name="Player" type="CharacterBody2D" groups=["player"]]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_player")
+
+[node name="Body" type="CollisionShape2D" parent="."]
+position = Vector2(0, -50)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.56, 0.56)
+sprite_frames = ExtResource("2_frames")
+animation = &"idle"
+autoplay = "idle"
+offset = Vector2(0, -116)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, -70)
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+
+[node name="Hitbox" parent="." instance=ExtResource("3_hitbox")]
+collision_mask = 32
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(70, -55)
+shape = SubResource("RectangleShape2D_hitbox")
+
+[node name="Hurtbox" parent="." instance=ExtResource("4_hurtbox")]
+collision_layer = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -52)
+shape = SubResource("RectangleShape2D_hurtbox")
+
+[node name="Sfx" type="Node" parent="."]
+
+[node name="Jump" type="AudioStreamPlayer" parent="Sfx"]
+stream = ExtResource("s_jump")
+volume_db = -8.0
+
+[node name="Attack" type="AudioStreamPlayer" parent="Sfx"]
+stream = ExtResource("s_attack")
+volume_db = -8.0
+
+[node name="Hit" type="AudioStreamPlayer" parent="Sfx"]
+stream = ExtResource("s_hit")
+volume_db = -8.0
+
+[node name="Hurt" type="AudioStreamPlayer" parent="Sfx"]
+stream = ExtResource("s_hurt")
+volume_db = -8.0
+
+[node name="Death" type="AudioStreamPlayer" parent="Sfx"]
+stream = ExtResource("s_death")
+volume_db = -8.0
