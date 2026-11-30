@@ -44,8 +44,3 @@ tanto ele quanto a Vitória têm o botão **Voltar à Demo**.
 
 ## Camadas de colisão 2D
 1 world · 2 player_body · 3 enemy_body · 4 player_hurtbox · 5 player_hitbox · 6 enemy_hurtbox · 7 enemy_hitbox
-
-## Exportar para o navegador (itch.io)
-O projeto usa o renderer **Compatibility** (obrigatório para Web). Em *Projeto > Exportar > Adicionar > Web*,
-exporte como `index.html`, compacte a pasta de saída em `.zip` e envie ao itch.io marcando
-"This file will be played in the browser".
